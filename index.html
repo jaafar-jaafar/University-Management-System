@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Directory &amp; Intake — IKIU Academy</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Utility Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">IKIU Academy</span>
+            <span data-design-text-token="body-sm" class="hidden sm:block font-body text-body-sm text-light-on-surface-variant leading-tight">Student Records &amp; Registrar</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="roster-count-badge" data-design-text-token="label-md" class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md tabular-nums">0 Students</span>
+          <!-- COMPONENT: button-with-icon -->
+          <button id="header-add-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">Add Student</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+
+      <!-- Page Heading & Search Bar -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Student Directory</h1>
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">Select a student to view their full record, or add a new student to the roster.</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="w-full md:w-80">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-1.5 w-full">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search students</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+              <input id="student-search-input" type="search" placeholder="Search by ID, name, or email..." class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Two-Column Asymmetric Split: Directory Table (Left) + Inspector / Add Form (Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Student Directory Table -->
+        <section aria-label="Student list" class="lg:col-span-7 flex flex-col gap-3">
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" aria-sort="ascending" class="px-4 py-3 text-left whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Student ID</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-4 py-3 text-left whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">First Name</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-4 py-3 text-left whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Last Name</span>
+                  </th>
+                  <th scope="col" aria-sort="none" class="px-4 py-3 text-left whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Email</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="student-table-body" class="divide-y divide-light-outline-variant/60">
+                <!-- Students will be dynamically added here -->
+              </tbody>
+            </table>
+
+            <!-- Empty search state -->
+            <div id="empty-search-state" class="hidden px-6 py-12 text-center flex flex-col items-center gap-3">
+              <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">person_search</span>
+              <div class="flex flex-col gap-1">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No students match your search</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Try another name, Student ID, or clear the search filter.</p>
+              </div>
+              <button id="clear-search-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-md">Clear Search</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: Student Information View / Add Student Form -->
+        <aside aria-label="Student details and intake" class="lg:col-span-5 lg:sticky lg:top-24 flex flex-col gap-4">
+
+          <!-- Success Confirmation Banner (Hidden by default) -->
+          <div id="success-banner" role="status" class="hidden rounded-md bg-success-container text-on-success-container px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span id="success-banner-text" data-design-text-token="label-lg" class="font-label text-label-lg">Student added to directory.</span>
+            </div>
+            <button id="dismiss-banner-btn" type="button" aria-label="Dismiss notification" class="inline-flex items-center justify-center w-7 h-7 rounded hover:bg-on-success-container/10 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- VIEW MODE: Selected Student Information Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article id="student-detail-panel" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="hidden w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-6">
+            <header class="flex items-start justify-between gap-4 pb-5 border-b border-light-outline-variant">
+              <div class="flex items-center gap-4">
+                <div id="detail-avatar" class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0 font-headline text-headline-sm"></div>
+                <div class="flex flex-col gap-1">
+                  <h2 id="detail-full-name" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface"></h2>
+                  <span id="detail-id-badge" data-design-text-token="mono-md" class="inline-flex self-start font-mono text-mono-md tabular-nums px-2 py-0.5 rounded-sm bg-light-surface-container-low text-light-primary"></span>
+                </div>
+              </div>
+              <span id="detail-status-badge" data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+              </span>
+            </header>
+
+            <!-- 4 Core Fields: Student ID, First Name, Last Name, Email -->
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Student ID</dt>
+                <dd id="detail-student-id" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface"></dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Email</dt>
+                <dd class="flex items-center gap-1.5 min-w-0">
+                  <a id="detail-email" href="" data-design-text-token="body-md" class="font-body text-body-md text-light-primary hover:underline truncate"></a>
+                </dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">First Name</dt>
+                <dd id="detail-first-name" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface"></dd>
+              </div>
+              <div class="flex flex-col gap-1">
+                <dt data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Last Name</dt>
+                <dd id="detail-last-name" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface"></dd>
+              </div>
+            </dl>
+
+            <!-- Deactivate Button -->
+            <footer class="pt-5 border-t border-light-outline-variant flex items-center justify-end">
+              <button id="deactivate-student-btn" data-component-id="button-danger" data-component-type="button" data-component-variant="danger" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-error text-light-on-error font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-error/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error active:opacity-90">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_off</span>
+                <span data-design-text-token="label-lg">Deactivate Student</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- ADD MODE: Add New Student Form Card (Hidden by default) -->
+          <!-- COMPONENT: card-action -->
+          <article id="add-student-panel" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="hidden w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-6">
+            <header class="flex items-start justify-between gap-4 pb-4 border-b border-light-outline-variant">
+              <div class="flex flex-col gap-1">
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Add New Student</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Enter the student's ID, name, and school email.</p>
+              </div>
+              <!-- COMPONENT: button-icon -->
+              <button id="close-form-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close Add Student form" class="inline-flex items-center justify-center w-9 h-9 rounded bg-transparent text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+              </button>
+            </header>
+
+            <form id="add-student-form" novalidate class="flex flex-col gap-4">
+              <!-- Form Error Alert (Hidden by default) -->
+              <div id="form-error-alert" role="alert" class="hidden rounded bg-light-error-container text-light-on-error-container px-3.5 py-2.5 flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+                <span id="form-error-text" data-design-text-token="body-sm" class="font-body text-body-sm">Please complete all required fields.</span>
+              </div>
+
+              <!-- Student ID -->
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Student ID</span>
+                <input id="input-student-id" name="studentId" type="text" required placeholder="e.g. OAK-4098" aria-describedby="hint-student-id" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <span id="hint-student-id" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Unique registrar identifier</span>
+              </label>
+
+              <!-- First Name & Last Name Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">First Name</span>
+                  <input id="input-first-name" name="firstName" type="text" required placeholder="e.g. Jordan" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </label>
+
+                <!-- COMPONENT: input-field-text -->
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Last Name</span>
+                  <input id="input-last-name" name="lastName" type="text" required placeholder="e.g. Rivera" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </label>
+              </div>
+
+              <!-- Email -->
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+                  <input id="input-email" name="email" type="email" inputmode="email" required placeholder="jordan.rivera@oakridge.edu" class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                </div>
+              </label>
+
+              <footer class="pt-5 mt-2 border-t border-light-outline-variant flex items-center justify-end gap-3">
+                <!-- COMPONENT: button-secondary -->
+                <button id="cancel-form-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                  <span data-design-text-token="label-lg">Cancel</span>
+                </button>
+                <!-- COMPONENT: button-primary -->
+                <button id="save-student-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-90">
+                  <span data-design-text-token="label-lg">Save Student</span>
+                </button>
+              </footer>
+            </form>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
