@@ -32,36 +32,36 @@ router.get('/', (req, res) => {
 // Add a new student (saves to file)
 router.post('/', (req, res) => {
   try {
-    // Get data from request body
-    const { id, firstName, lastName, email, active } = req.body;
+    // Get data from request body (req.body is undefined when no JSON is sent)
+    const { id, firstName, lastName, email, active } = req.body ?? {};
 
     // ===== VALIDATION =====
-    // Check if required fields are provided and not empty
-    if (!id || !id.trim()) {
+    // Check that required fields are non-empty text
+    if (typeof id !== 'string' || !id.trim()) {
       return res.status(400).json({
         success: false,
-        message: 'Student ID is required'
+        message: 'Student ID is required and must be text'
       });
     }
 
-    if (!firstName || !firstName.trim()) {
+    if (typeof firstName !== 'string' || !firstName.trim()) {
       return res.status(400).json({
         success: false,
-        message: 'First name is required'
+        message: 'First name is required and must be text'
       });
     }
 
-    if (!lastName || !lastName.trim()) {
+    if (typeof lastName !== 'string' || !lastName.trim()) {
       return res.status(400).json({
         success: false,
-        message: 'Last name is required'
+        message: 'Last name is required and must be text'
       });
     }
 
-    if (!email || !email.trim()) {
+    if (typeof email !== 'string' || !email.trim()) {
       return res.status(400).json({
         success: false,
-        message: 'Email is required'
+        message: 'Email is required and must be text'
       });
     }
 
